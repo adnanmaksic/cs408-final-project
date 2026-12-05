@@ -40,7 +40,7 @@ block content
               each c in courses
                 tr
                   td
-                    span.course-badge(style=`--course-color: ${c.color}`)= c.code
+                    span.course-badge(style=courseStyle(c.color))= c.code
                   td
                     a.fw-semibold.text-decoration-none(href=`/courses/${c.id}`)= c.name
                     .small.text-body-secondary

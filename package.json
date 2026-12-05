@@ -1,12 +1,13 @@
 {
   "name": "grade-tracker",
-  "version": "0.6.0",
+  "version": "1.0.0",
   "description": "Assignment & Grade Tracker - CS 408 final project",
   "main": "server.js",
   "private": true,
   "scripts": {
     "start": "node server.js",
     "test": "jest",
+    "test:coverage": "jest --coverage",
     "db:migrate": "node db/migrate.js",
     "db:seed": "node db/seed.js"
   },
@@ -29,6 +30,26 @@
     "testEnvironment": "node",
     "setupFiles": [
       "<rootDir>/tests/setup-env.js"
-    ]
+    ],
+    "collectCoverageFrom": [
+      "app.js",
+      "lib/**/*.js",
+      "routes/**/*.js",
+      "db/**/*.js"
+    ],
+    "coverageReporters": [
+      "text",
+      "text-summary",
+      "html"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "lines": 70,
+        "statements": 70,
+        "functions": 70,
+        "branches": 70
+      }
+    },
+    "testTimeout": 20000
   }
 }

@@ -11,7 +11,7 @@ block content
 
     .d-flex.flex-wrap.align-items-start.justify-content-between.gap-3.mb-4
       div
-        span.course-badge.mb-2(style=`--course-color: ${course.color}`)= course.code
+        span.course-badge.mb-2(style=courseStyle(course.color))= course.code
         h1.h2.mb-1= course.name
         p.text-body-secondary.mb-0
           if course.instructor

@@ -22,9 +22,9 @@ block content
         a.btn.btn-outline-secondary(href="/assignments/search") New search
 
     if activeFilters.length
-      .d-flex.flex-wrap.gap-2.mb-4(aria-label="Filters in use")
+      ul.list-unstyled.d-flex.flex-wrap.gap-2.mb-4(aria-label="Filters in use")
         each f in activeFilters
-          span.badge.rounded-pill.text-bg-light.border.fw-normal.filter-chip= f
+          li.badge.rounded-pill.text-bg-light.border.fw-normal.filter-chip= f
 
     if truncated
       .alert.alert-info.py-2 Showing the first #{results.length}. Add a filter to narrow the list.
@@ -54,7 +54,7 @@ block content
                 - const status = assignmentStatuses[a.status]
                 tr
                   td
-                    a.course-badge.me-2.text-decoration-none(href=`/courses/${a.course_id}` style=`--course-color: ${a.course_color}`)= a.course_code
+                    a.course-badge.me-2.text-decoration-none(href=`/courses/${a.course_id}` style=courseStyle(a.course_color))= a.course_code
                     a.fw-semibold.text-decoration-none(href=`/assignments/${a.id}/edit`)= a.title
                   td.d-none.d-md-table-cell= a.category_name
                   td.text-nowrap(class={ 'text-danger fw-semibold': overdue })

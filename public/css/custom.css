@@ -168,11 +168,11 @@ button.nav-pill {
   padding: 0.25rem 0.6rem;
   border-radius: 0.5rem;
   background: var(--course-color, var(--bs-primary));
-  color: #fff;
+  /* Black or white, whichever is easier to read on the course color (see lib/colors.js). */
+  color: var(--course-text, #fff);
   font-size: 0.85rem;
   font-weight: 700;
   white-space: nowrap;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
 }
 
 /* Grade Calculator: the "needed on remaining work" box changes color with the result. */

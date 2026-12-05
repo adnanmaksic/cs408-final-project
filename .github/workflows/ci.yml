@@ -18,7 +18,8 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
-      - run: npm test
+      - name: Tests with coverage (fails under 70%)
+        run: npm run test:coverage
 
   start-script:
     name: ./start.sh on a fresh clone

@@ -34,6 +34,7 @@ app.locals.assignmentStatuses = STATUSES;
 app.locals.isOverdue = isOverdue;
 app.locals.formatDue = formatDue;
 app.locals.grades = require('./lib/grades');
+app.locals.courseStyle = require('./lib/colors').courseStyle;
 
 let sessionSecret = process.env.SESSION_SECRET;
 if (!sessionSecret) {
@@ -74,22 +75,34 @@ app.use('/', coursesRouter);
 app.use('/', assignmentsRouter);
 app.use('/', pagesRouter);
 
+// 404: no route matched.
 app.use((req, res) => {
   res.status(404).render('error', {
     title: 'Page not found',
     status: 404,
-    message: "We couldn't find the page you were looking for.",
+    message: "We couldn't find the page you were looking for. It may have moved, or the link may be wrong.",
   });
 });
 
+// Errors. Request problems Express already knows about (a malformed URL, a
+// form that's too large) keep their 4xx status; anything else is a 500. The
+// visitor never sees the error's details, which only go to the server log.
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
-  console.error(err);
-  res.status(500).render('error', {
-    title: 'Something went wrong',
-    status: 500,
-    message: 'An unexpected error occurred. Please try again.',
-  });
+  if (res.headersSent) return next(err);
+  const status = Number.isInteger(err.status) && err.status >= 400 && err.status < 500 ? err.status : 500;
+  if (status === 500) console.error(err);
+  res.status(status).render('error', status === 500
+    ? {
+      title: 'Something went wrong',
+      status,
+      message: "That's our fault, not yours. Please try again in a moment.",
+    }
+    : {
+      title: 'Bad request',
+      status,
+      message: "We couldn't understand that request. Check the address or form and try again.",
+    });
 });
 
 module.exports = app;

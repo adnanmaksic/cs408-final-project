@@ -1,10 +1,25 @@
 extends layout
 
+//- Shared page for 404s ("not found", including other users' records), other
+//- request errors (4xx) and server errors (500).
 block content
-  .container.py-5.text-center
-    p.display-1.fw-bold.text-primary= status
+  - const serverError = status >= 500
+  .container.py-5.text-center.error-page
+    i.bi.display-3(class=(serverError ? 'bi-cone-striped text-warning' : 'bi-signpost-split text-primary') aria-hidden="true")
+    p.display-1.fw-bold.mb-0(class=(serverError ? 'text-warning-emphasis' : 'text-primary'))
+      span.visually-hidden Error
+      = status
     h1.h3= title
-    p.lead.text-body-secondary= message
-    a.btn.btn-primary.mt-2(href="/")
-      i.bi.bi-house.me-2(aria-hidden="true")
-      | Back to home
+    p.lead.text-body-secondary.mx-auto(style="max-width: 36rem")= message
+    .d-flex.flex-wrap.justify-content-center.gap-2.mt-3
+      if serverError
+        a.btn.btn-primary(href=currentPath || '/')
+          i.bi.bi-arrow-clockwise.me-2(aria-hidden="true")
+          | Try again
+      a.btn(class=(serverError ? 'btn-outline-primary' : 'btn-primary') href=(currentUser ? '/dashboard' : '/'))
+        i.bi.bi-house.me-2(aria-hidden="true")
+        | #{currentUser ? 'Go to your dashboard' : 'Back to home'}
+      if currentUser && !serverError
+        a.btn.btn-outline-primary(href="/assignments/search")
+          i.bi.bi-search.me-2(aria-hidden="true")
+          | Search assignments
