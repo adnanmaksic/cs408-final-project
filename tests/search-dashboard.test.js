@@ -226,8 +226,9 @@ describe("users can't see each other's data", () => {
     const all = await bob.get('/assignments/search/results');
     expect(titlesIn(all.text)).toEqual(['Bob secret homework']);
     const dashboard = await bob.get('/dashboard');
-    expect(dashboard.text).not.toContain('CS 408');
-    expect(dashboard.text).not.toContain('Midterm exam');
+    const main = dashboard.text.match(/<main[\s\S]*<\/main>/)[0]; // the footer names the class CS 408
+    expect(main).not.toContain('CS 408');
+    expect(main).not.toContain('Midterm exam');
   });
 
   test("you can't delete or submit another user's assignment from a search page", async () => {

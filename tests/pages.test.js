@@ -15,6 +15,7 @@ describe('pages', () => {
     expect(res.text).toContain('href="/register"');
     expect(res.text).toContain('href="/login"');
     expect(res.text).toContain('<nav class="navbar');
+    expect(res.text).toMatch(/<footer[^>]*>[\s\S]*href="\/about"[\s\S]*<\/footer>/);
   });
 
   test('GET /about renders the About page', async () => {

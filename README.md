@@ -125,7 +125,7 @@ Or from your laptop (runs the tests, copies the code, restarts and checks `/api/
 | `lib/db.js`, `lib/session-store.js` | SQLite connection and the SQLite-backed session store |
 | `db/migrations/`, `db/migrate.js` | Schema (users, courses, categories, assignments, sessions) and the migration runner |
 | `db/seed.js` | Demo account with sample courses, categories and assignments |
-| `views/layout.pug` | Shared layout: Bootstrap navbar used by every page |
+| `views/layout.pug` | Shared layout used by every page: Bootstrap navbar (header) and footer |
 | `views/*.pug` | Page templates |
 | `public/` | CSS, favicon and small page scripts |
 | `lib/colors.js` | Picks readable badge text (dark or white) for each course color |
