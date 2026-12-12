@@ -1,228 +1,228 @@
 :root {
-  --brand-gradient: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);
+    --brand-gradient: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);
 }
 
-/* Navbar: shares the hero's gradient so the top of the page reads as one piece. */
+/* Navbar, same gradient as the hero */
 .app-navbar {
-  background: var(--brand-gradient);
-  padding: 0.75rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    background: var(--brand-gradient);
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-/* Three columns: empty | brand | auth buttons, so the brand stays centered. */
+/* Empty | brand | buttons so the brand stays in the middle */
 .nav-top {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  width: 100%;
-  gap: 0.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    width: 100%;
+    gap: 0.5rem;
 }
 
 .nav-top .brand-toggle {
-  grid-column: 2;
+    grid-column: 2;
 }
 
 .nav-auth {
-  grid-column: 3;
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
+    grid-column: 3;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
 }
 
 button.nav-pill {
-  background: none;
-  cursor: pointer;
+    background: none;
+    cursor: pointer;
 }
 
 .nav-user-name {
-  max-width: 10rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+    max-width: 10rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-/* Login / register: highlight the card the visitor came for. */
+/* Login and register */
 .auth-card-active {
-  box-shadow: 0 0 0 2px var(--bs-primary), 0 0.5rem 1.5rem rgba(13, 110, 253, 0.12) !important;
+    box-shadow: 0 0 0 2px var(--bs-primary), 0 0.5rem 1.5rem rgba(13, 110, 253, 0.12) !important;
 }
 
 .brand-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .brand-toggle:hover,
 .brand-toggle[aria-expanded="true"] {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.45);
 }
 
 .brand-toggle:focus-visible {
-  outline: 3px solid rgba(255, 255, 255, 0.8);
-  outline-offset: 3px;
+    outline: 3px solid rgba(255, 255, 255, 0.8);
+    outline-offset: 3px;
 }
 
 .brand-chevron {
-  font-size: 0.8rem;
-  transition: transform 0.2s ease;
+    font-size: 0.8rem;
+    transition: transform 0.2s ease;
 }
 
 .brand-toggle[aria-expanded="true"] .brand-chevron {
-  transform: rotate(180deg);
+    transform: rotate(180deg);
 }
 
-/* Row of links that opens under the brand button */
+/* Links under the brand button */
 .nav-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0.25rem;
-  margin: 0;
-  padding: 0.85rem 0 0.15rem;
-  list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0.85rem 0 0.15rem;
+    list-style: none;
 }
 
 .nav-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.75rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 0.92rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .nav-pill:hover,
 .nav-pill:focus-visible {
-  background: rgba(255, 255, 255, 0.15);
-  color: #fff;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
 }
 
 .nav-pill:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.8);
-  outline-offset: 2px;
+    outline: 2px solid rgba(255, 255, 255, 0.8);
+    outline-offset: 2px;
 }
 
 .nav-pill.active {
-  background: #fff;
-  color: var(--bs-primary);
+    background: #fff;
+    color: var(--bs-primary);
 }
 
 .nav-pill-solid {
-  border-color: rgba(255, 255, 255, 0.7);
-  color: #fff;
+    border-color: rgba(255, 255, 255, 0.7);
+    color: #fff;
 }
 
 .hero {
-  background: var(--brand-gradient);
+    background: var(--brand-gradient);
 }
 
 .hero-icon {
-  font-size: 12rem;
-  opacity: 0.85;
+    font-size: 12rem;
+    opacity: 0.85;
 }
 
 .feature-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 0.75rem;
-  font-size: 1.5rem;
-  color: var(--bs-primary);
-  background: var(--bs-primary-bg-subtle);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    font-size: 1.5rem;
+    color: var(--bs-primary);
+    background: var(--bs-primary-bg-subtle);
 }
 
 .quick-link {
-  color: var(--bs-body-color);
-  background: var(--bs-body-bg);
-  border: 1px solid var(--bs-border-color);
+    color: var(--bs-body-color);
+    background: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
 }
 
 .quick-link:hover,
 .quick-link:focus {
-  color: var(--bs-primary);
-  border-color: var(--bs-primary);
+    color: var(--bs-primary);
+    border-color: var(--bs-primary);
 }
 
-/* Course code badge, drawn in the color the user picked for the course. */
+/* Course badge in the course's color */
 .course-badge {
-  display: inline-block;
-  padding: 0.25rem 0.6rem;
-  border-radius: 0.5rem;
-  background: var(--course-color, var(--bs-primary));
-  /* Black or white, whichever is easier to read on the course color (see lib/colors.js). */
-  color: var(--course-text, #fff);
-  font-size: 0.85rem;
-  font-weight: 700;
-  white-space: nowrap;
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    border-radius: 0.5rem;
+    background: var(--course-color, var(--bs-primary));
+    /* Black or white text (lib/colors.js) */
+    color: var(--course-text, #fff);
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
-/* Grade Calculator: the "needed on remaining work" box changes color with the result. */
+/* Grade calculator */
 .needed-box {
-  border: 1px solid var(--bs-primary-border-subtle);
-  background: var(--bs-primary-bg-subtle);
-  color: var(--bs-primary-text-emphasis);
+    border: 1px solid var(--bs-primary-border-subtle);
+    background: var(--bs-primary-bg-subtle);
+    color: var(--bs-primary-text-emphasis);
 }
 
 .needed-box.needed-secured,
 .needed-box.needed-complete {
-  border-color: var(--bs-success-border-subtle);
-  background: var(--bs-success-bg-subtle);
-  color: var(--bs-success-text-emphasis);
+    border-color: var(--bs-success-border-subtle);
+    background: var(--bs-success-bg-subtle);
+    color: var(--bs-success-text-emphasis);
 }
 
 .needed-box.needed-unreachable {
-  border-color: var(--bs-danger-border-subtle);
-  background: var(--bs-danger-bg-subtle);
-  color: var(--bs-danger-text-emphasis);
+    border-color: var(--bs-danger-border-subtle);
+    background: var(--bs-danger-bg-subtle);
+    color: var(--bs-danger-text-emphasis);
 }
 
-/* Course form: letter-grade cutoffs */
+/* Letter cutoffs on the course form */
 #letterScale > summary {
-  cursor: pointer;
+    cursor: pointer;
 }
 
 .scale-letter {
-  min-width: 2.6rem;
-  justify-content: center;
-  font-weight: 600;
+    min-width: 2.6rem;
+    justify-content: center;
+    font-weight: 600;
 }
 
 /* Dashboard */
 .min-w-0 {
-  min-width: 0;
+    min-width: 0;
 }
 
 .grade-card {
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .grade-card:hover,
 .grade-card:focus-visible {
-  transform: translateY(-2px);
-  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important;
 }
 
-/* Search results: the filters in use */
+/* Search filters */
 .filter-chip {
-  font-size: 0.85rem;
-  padding: 0.45em 0.8em;
+    font-size: 0.85rem;
+    padding: 0.45em 0.8em;
 }
